@@ -1,0 +1,4 @@
+# 十六公众号助手：Host 半边（内容解析、版式设计、公众号存草稿、对话工具）。浏览器半边由 package.json 的 dsh.client 声明加载。
+- insert:
+    - id: shiliu-wechat-assistant
+      name: 'shiliu-wechat-assistant'

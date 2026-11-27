@@ -1,0 +1,84 @@
+{
+  "name": "shiliu-wechat-assistant",
+  "version": "1.0.0",
+  "private": false,
+  "description": "十六公众号助手：粘贴一段内容，参考你以往的文章或由它自己设计版式，排好之后直接存进公众号草稿箱。",
+  "type": "module",
+  "main": "lib/index.js",
+  "exports": {
+    ".": "./lib/index.js",
+    "./client": "./lib/client.js",
+    "./cordis.patch.yml": "./cordis.patch.yml",
+    "./package.json": "./package.json",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg",
+    "./icon.svg": "./icon.svg",
+    "./logo.svg": "./logo.svg",
+    "./logo-dark.svg": "./logo-dark.svg",
+    "./icon-36.png": "./icon-36.png",
+    "./icon-72.png": "./icon-72.png",
+    "./icon-square.svg": "./icon-square.svg"
+  },
+  "icon": "./icon.svg",
+  "files": [
+    "lib",
+    "locale/*.json",
+    "docs",
+    "fonts",
+    "icon.svg",
+    "logo.svg",
+    "logo-dark.svg",
+    "cordis.patch.yml",
+    "README.md",
+    "scripts",
+    "icon-36.png",
+    "icon-72.png",
+    "icon-square.svg",
+    "LICENSE",
+    "screenshots.json",
+    "assets/icon-512.png"
+  ],
+  "keywords": [
+    "dsh",
+    "deepseek-harness",
+    "dsh-plugin",
+    "wechat",
+    "公众号",
+    "排版",
+    "wechat-layout"
+  ],
+  "author": "jsnancy",
+  "scripts": {
+    "test": "node scripts/test.mjs"
+  },
+  "engines": {
+    "node": ">=20.10.0",
+    "dsh": ">=0.2.2-rc.1"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "inject": []
+    }
+  },
+  "peerDependencies": {
+    "react": "^18.2.0 || ^19.0.0"
+  },
+  "peerDependenciesMeta": {
+    "react": {
+      "optional": true
+    }
+  },
+  "license": "MIT",
+  "homepage": "https://github.com/jsnancy/shiliu-wechat-assistant#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/jsnancy/shiliu-wechat-assistant.git"
+  },
+  "bugs": {
+    "url": "https://github.com/jsnancy/shiliu-wechat-assistant/issues"
+  }
+}
