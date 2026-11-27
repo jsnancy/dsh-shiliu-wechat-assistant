@@ -12,7 +12,7 @@
 `lib/parse.js`、`lib/design.js`、`lib/wechat-html.js`、`lib/render.js` 是纯函数，不依赖 DSH、不碰文件系统，所以能直接用 Node 跑测试。`lib/browser.js` 才会加载 Playwright。
 
 ```text
-shiliu-wechat-assistant/
+dsh-shiliu-wechat-assistant/
 ├── lib/                  # 插件代码
 ├── docs/API.md           # HTTP 接口约定
 ├── docs/DETAIL.zh.md     # 本文
@@ -230,7 +230,7 @@ import('./lib/render.js').then(({ renderArticle }) => {
 装进本机 DSH 调试：
 
 ```sh
-plugin_manager install_bundle target=/absolute/path/to/shiliu-wechat-assistant
+plugin_manager install_bundle target=/absolute/path/to/dsh-shiliu-wechat-assistant
 ```
 
 **改完 Host 侧代码（`lib/index.js`、`lib/browser.js` 这些）要重启 DSH。** 插件模块在宿主进程里只 import 一次，面板上的「禁用 / 启用」只是重跑一遍 `apply`，不会重新读文件；不重启的话，工具和接口还在跑旧代码。只有 `lib/client.js` 是浏览器每次加载时取，刷新页面就够。

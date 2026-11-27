@@ -1,5 +1,5 @@
 {
-  "name": "shiliu-wechat-assistant",
+  "name": "dsh-shiliu-wechat-assistant",
   "version": "1.0.1",
   "private": false,
   "description": "十六公众号助手：粘贴一段内容，参考你以往的文章或由它自己设计版式，排好之后直接存进公众号草稿箱。",
@@ -73,12 +73,12 @@
     }
   },
   "license": "MIT",
-  "homepage": "https://github.com/jsnancy/shiliu-wechat-assistant#readme",
+  "homepage": "https://github.com/jsnancy/dsh-shiliu-wechat-assistant#readme",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/jsnancy/shiliu-wechat-assistant.git"
+    "url": "git+https://github.com/jsnancy/dsh-shiliu-wechat-assistant.git"
   },
   "bugs": {
-    "url": "https://github.com/jsnancy/shiliu-wechat-assistant/issues"
+    "url": "https://github.com/jsnancy/dsh-shiliu-wechat-assistant/issues"
   }
 }

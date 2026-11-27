@@ -12,7 +12,7 @@ It is a standard DSH plugin package: ESM, Node.js 20.10 or newer, DSH 0.2.2-rc.1
 `lib/parse.js`, `lib/design.js`, `lib/wechat-html.js` and `lib/render.js` are pure functions. No DSH globals, no filesystem, no browser — which is why the test script can run them under plain Node. Playwright is only pulled in when `lib/browser.js` is actually imported.
 
 ```text
-shiliu-wechat-assistant/
+dsh-shiliu-wechat-assistant/
 ├── lib/                  # plugin source
 ├── docs/API.md           # HTTP contract
 ├── docs/DETAIL.zh.md     # Chinese version of this file
@@ -211,7 +211,7 @@ import('./lib/render.js').then(({ renderArticle }) => {
 Installing a local build for debugging:
 
 ```sh
-plugin_manager install_bundle target=/absolute/path/to/shiliu-wechat-assistant
+plugin_manager install_bundle target=/absolute/path/to/dsh-shiliu-wechat-assistant
 ```
 
 Once the plugin is registered in the profile, its HTTP surface is available on the DSH origin under `/shiliu`:
