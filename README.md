@@ -1,159 +1,167 @@
-<p align="center"><img src="icon.svg" width="96" height="96" alt="十六公众号助手"></p>
+<p align="center"><img src="icon.svg" width="96" height="96" alt="Shiliu Studio"></p>
 
-# 十六公众号助手
+# Shiliu Studio
 
-贴一段内容，排成公众号里好看的样子，然后存进草稿箱。**发布还是你自己点。**
+Paste your writing, lay it out like a good WeChat article, and save it to the draft box. **You still press Publish.**
 
-## 这是什么
+[English](README.md) · [中文](README.zh.md)
 
-给写公众号的人用的小工具。不用懂 HTML，也不用在公众号编辑器里一行行调字号、行距和配色：把要发的东西贴进来，挑一个样子，看一眼手机上的效果，觉得行就存进草稿箱。剩下的，去公众号后台按发布。
+## What it is
 
-它只存草稿，不会替你群发，也不会动你已发布的文章。
+A small tool for people who write for WeChat Official Accounts. You do not need to know HTML, and you do not need to tune font sizes, line height and colours line by line in the WeChat editor. Paste what you want to publish, pick a look, check the phone preview, and save it to the draft box. Then open the WeChat backend and press Publish.
 
-## 能做什么（三步）
+It only saves drafts. It never sends an article for you, and it never touches articles you have already published.
 
-**第一步：把内容贴进来。**
-打开面板默认就是「排版」页。文字直接粘贴，图片可以拖进那个大框，从别处复制来的富文本也收。想一篇里放好几条（比如一组短图文），用一行 `---` 隔开：自动排版和卡片版式会拆成一张张卡片，长文版式则排成一条分隔线。
+## What it does (three steps)
 
-**第二步：挑一个样子。**
-- 不挑也行：它会按内容自动排，四套样子随你换——**手绘稿纸**（米白纸、暖棕字、橙红点缀）、**信笺**（奶黄纸、暗红标题）、**清爽简洁**（白底、蓝灰）、**水墨**（宣纸白、墨色、留白多）。
-- 想照着以前的文章排：在粘贴框下面那行灰字「想照着以前的文章排？可以给个链接」里，贴一篇你发过、觉得排得好看的文章链接；或者从「版式」页选一个之前存过的。它会学那篇文章的字体、字号、段落、标题、引用、图片和装饰，只换文字。
-- **不限卡片式**：整篇长文、一段接一段的排版、重复卡片都能学。只有正文里几乎没有可读文字（比如整篇是图片、视频或空装饰）时，才会提示换一篇，或者自动改用主题排版。
+**Step 1: put the content in.**
+The panel opens on the Compose page. Paste text directly, drop images into the large box, or paste rich text copied from elsewhere. To put several pieces in one article (a group of short posts, for example), separate them with a line containing `---`: auto layout and card layouts split them into cards, while a long-form layout draws a divider.
 
-**第三步：存进草稿箱。**
-左边（窄屏是下面）出现预览后，标题和摘要都能改；预览看完可以收起来，把地方让给粘贴框；黄色便签是提醒，比如「有张本地图片还没传上去」「文里的外链在公众号点不开」。预览可以在「手机 375 / 宽屏 677」之间切换，也能复制走 HTML 自己粘。
+**Step 2: pick a look.**
+- You can skip this. It lays the content out automatically, and you can switch between four themes: **Handdrawn paper** (cream paper, warm brown text, orange-red accents), **Letter** (pale yellow paper, dark red headings), **Clean** (white, blue-grey), and **Ink** (rice paper white, ink black, generous whitespace).
+- To follow an article you published before, paste its link into the grey line under the paste box, “Want to follow an earlier article? Give me a link”, or choose a saved layout on the Layouts page. It learns that article's font, size, paragraphs, headings, quotes, images and ornaments, and only swaps the text.
+- **Not limited to card layouts**: full-length articles, paragraph-after-paragraph layouts, and repeated cards all work. It only asks you to try another article when the body has almost no readable text (for example, the whole article is images, video or empty decoration), or falls back to a theme.
 
-点「存进草稿箱」，它会自己打开公众号后台、填标题、传图片、放正文、设封面、归合集，进度条会告诉你走到哪一步。第一次会弹浏览器让你扫码，扫完它接着存。存好后预览区会变成一张成功卡，点「去公众号后台点发布」就跳到草稿箱。
+**Step 3: save it to the draft box.**
+Once the preview appears on the left (or below, on a narrow screen), you can edit the title and digest. You can collapse the preview to give the paste box more room. Yellow notes warn you about things such as “a local image has not been uploaded yet” or “external links will not open inside WeChat”. The preview switches between phone (375) and wide (677), and you can copy the HTML out.
 
-## 安装
+Press “Save to draft box” and it opens the WeChat backend, fills in the title, uploads images, inserts the body, sets the cover and files the article into a collection. A progress bar tells you which step it is on. The first time, a browser window opens for you to scan a QR code; after that it continues on its own. When it finishes, the preview turns into a success card with a link to the draft box.
 
-**从插件市场装（推荐）**
+## Install
 
-1. 打开 DSH，进「插件」页，切到「插件市场」。
-2. 搜「十六公众号助手」，点安装。
-3. 装完刷新一下（或重启 DSH），侧栏出现「十六」小图标，点它进面板。
+**From the plugin marketplace (recommended)**
 
-**从本地目录装（还没上架、或者你拿到的是文件夹）**
+1. Open DSH, go to Plugins, then Marketplace.
+2. Search for “Shiliu Studio” (十六公众号助手) and install it.
+3. Refresh or restart DSH. A small “十六” icon appears in the sidebar; click it to open the panel.
 
-1. 把整个 `dsh-shiliu-wechat-assistant` 文件夹放在本机任意位置，比如 `.../me/plugins/` 这一层。放进去还不算装好，下一步才是。
-2. 在 DSH 的「插件」页选「安装本地插件」（不同版本入口名字略有差别），指向这个文件夹。
-3. 装完重启 DSH，侧栏同样会出现「十六」图标。
+**From a local folder (before it is listed, or if you were given a folder)**
 
-开发/内测时也可以直接让 DSH 装这个目录：`plugin_manager install_bundle target=<插件的绝对路径>`。
+1. Put the whole `dsh-shiliu-wechat-assistant` folder anywhere on your machine, for example under `.../me/plugins/`. Putting it there does not install it; the next step does.
+2. In DSH, open Plugins and choose “Install local plugin” (the exact label varies by version), then point it at the folder.
+3. Restart DSH. The same “十六” icon appears in the sidebar.
 
-需要 **DSH 0.2.2-rc.1 或更新**、**Node.js 20.10 或更新**。存草稿靠 Playwright 开浏览器，DSH 的 profile 里通常已经带了；真找不到时，插件会直接告诉你缺它，不用你自己猜。
+During development you can also let DSH install the directory directly: `plugin_manager install_bundle target=<absolute path to the plugin>`.
 
-## 第一次使用：扫码登录
+You need **DSH 0.2.2-rc.1 or newer** and **Node.js 20.10 or newer**. Saving a draft uses Playwright to drive a real browser. DSH profiles usually already include it; if it is missing, the plugin tells you instead of leaving you to guess.
 
-存草稿要登录公众号后台，这一步只能你本人来。
+## First use: scan to sign in
 
-1. 第一次点「存进草稿箱」时，插件会打开一个浏览器窗口，停在公众号后台的登录页。
-2. 用公众号绑定的微信扫码，手机上点确认。
-3. 窗口里出现后台首页后，插件自己接着往下存，窗口用完会关掉。**扫码期间别把窗口关了。**
+Saving a draft requires a signed-in WeChat Official Account backend, and only you can do that part.
 
-登录态会记在本机，下次不用再扫。你也可以提前去「账号」页点「打开登录窗口」把登录办了；那里还能看到上次登录时间，和「刷新登录状态」。
+1. The first time you press “Save to draft box”, the plugin opens a browser window on the WeChat login page.
+2. Scan the QR code with the WeChat account bound to the Official Account and confirm on your phone.
+3. When the backend home page appears, the plugin continues by itself and closes the window when it is done. **Do not close the window while scanning.**
 
-登录过期是常事（太久没用、换了网络、后台自己退出），到时候再扫一次就行。
+The login is stored on this machine, so you only scan once. You can also sign in early from the Account page with “Open login window”; that page also shows the last sign-in time and a “Refresh login status” button.
 
-## 面板长什么样
+Logins expire regularly (after a long break, a network change, or the backend signing itself out). Just scan again when that happens.
 
-![排版页（浅色）](docs/screenshots/panel-light.png)
+## What the panel looks like
 
-排好版的样子在左边，随时能收起来：
+![Compose page, light theme](docs/screenshots/panel-light.png)
 
-![排好版之后](docs/screenshots/panel-preview.png)
+The laid-out result sits on the left and can be collapsed at any time:
 
+![After layout](docs/screenshots/panel-preview.png)
 
-左边是一条便签式的竖栏：最上面是品牌和一句标语，中间「工作台」下放着 **排版 / 版式 / 账号 / 历史** 四项，底下是登录状态、中英切换、明暗切换和版本号。侧栏入口那一枚小图标就是主 logo 里那张稿纸，和「十六校审台」用同一套尺寸规则（20px，选中时全不透明）。
+The screenshots show the Chinese interface; the panel switches to English from the Account page or the bottom-left shortcut.
 
-右边是一大张摊开的稿纸：每页顶上先是一枚小标签（第一步 / 版式 / 账号 / 历史）、一行手写的大标题和一句人话，下面跟着几张随手贴的小纸条，写着这一页的处境（当前版式、存了几个版式、字数、署名）。打开面板默认停在「排版」。
+On the left is a sticky-note rail: the brand and a one-line slogan at the top, then **Compose / Layouts / Account / History** under “Workbench”, and sign-in status, language, light/dark and version at the bottom. The sidebar icon is the sheet of paper from the main logo, sized by the same rules as the Shiliu Review Desk (十六校审台) icon (20px, fully opaque when selected).
 
-### 排版
+On the right is a large sheet of paper. Each page starts with a small label (Step 1 / Layouts / Account / History), a handwritten heading and one plain sentence, followed by a row of small notes showing that page's situation (current layout, number of saved layouts, word count, byline). The panel opens on Compose.
 
-平时待得最多的一页。
+### Compose
 
-- **大粘贴框**：文字、图片、富文本都往这里放。图片会先存在本机，存草稿时再传到公众号。
-- **参考文章（可折叠）**：那行灰字点开，可以贴文章链接，也可以从下拉里选一个存过的版式。不填就是自动设计。
-- **四张版式卡**：手绘稿纸 / 信笺 / 清爽简洁 / 水墨。选了参考版式时这四张会置灰，预览上方写着「照这篇排」。
-- **生成排版**：点完，预览出现在左边；窄屏时在下面。标题、摘要可以直接在预览里改。
-- **预览可收起**：预览卡右上角有「收起」，左栏「视图 → 预览」也能开合；收起后粘贴框占满整行。
-- **存进草稿箱**：在预览卡底部。存的时候每半秒刷一次进度，写着「正在打开编辑器」「把正文图片传到公众号」「挑封面」这类步骤。等扫码超时了会弹一张「需要扫码登录」的卡，点「打开登录窗口」，扫完自动接着存。上一篇还没存完时，它会先说「上一篇还没存完」，不会两篇一起挤进后台。
-- **成功卡**：「已经存进草稿箱了」+ 标题 +「去公众号后台点发布」。
+The page you will use most.
 
-第一次打开面板，排版页顶上有一张欢迎卡，让你填署名（默认「文：十六」）和作者名。点保存就收起来，以后在「账号」页还能改。
+- **Large paste box**: text, images and rich text all go here. Images are stored locally first and uploaded to WeChat when you save the draft.
+- **Reference article (collapsible)**: click the grey line to paste an article link or choose a saved layout from the dropdown. Leave it empty for automatic design.
+- **Four theme cards**: Handdrawn paper / Letter / Clean / Ink. When a reference layout is selected these are greyed out, and the preview header says “Following this article”.
+- **Generate layout**: the preview appears on the left (below on narrow screens). You can edit the title and digest directly in the preview.
+- **Collapsible preview**: “Collapse” in the top-right of the preview card, or “View → Preview” in the left rail. Collapsed, the paste box takes the full width.
+- **Save to draft box**: at the bottom of the preview card. While saving, progress refreshes about every half second with steps such as “Opening the editor”, “Uploading body images to WeChat” and “Choosing a cover”. If the QR wait times out, a “Sign-in required” card appears; press “Open login window”, scan, and it continues. If the previous article is still saving, it says so instead of pushing two articles into the backend at once.
+- **Success card**: “Saved to the draft box”, the title, and “Open the WeChat backend to publish”.
 
-### 版式
+On first open, the Compose page shows a welcome card asking for the byline (default “文：十六”) and author name. Press save to dismiss it; you can change both later on the Account page.
 
-这里放你从历史文章里学来的版式。
+### Layouts
 
-- 顶上是「贴链接 → 学这个版式」：贴一篇公众号文章链接，可以顺手起个名字。学完会出现在下面列表里。
-- 列表每行写着：版式名字、来自哪篇文章、是「长文版式」还是「卡片版式」、多少段或几张卡片、什么时候存的。
-- 「用这个排」→ 跳回排版页，并带上这个版式。
-- 「删掉」→ 就地确认一次，删了不影响已经排好的文章。
-- 一个版式都没有时，这里只有一句话和一个「给个链接」的入口。
+This is where layouts learned from earlier articles live.
 
-### 账号
+- At the top, “Paste a link → Learn this layout”: paste a WeChat article link and optionally give it a name. The learned layout appears in the list below.
+- Each row shows the layout name, the source article, whether it is a “long-form layout” or a “card layout”, how many paragraphs or cards it has, and when it was saved.
+- “Use this layout” jumps back to Compose with the layout applied.
+- “Delete” asks for confirmation in place; deleting does not affect articles already laid out.
+- When there are no layouts, the page shows one sentence and a “Give me a link” entry point.
 
-跟公众号账号有关的都在这。
+### Account
 
-- **登录状态**：现在登没登、上次什么时候登的。「打开登录窗口」发起扫码，「刷新登录状态」重新查一次。
-- **存草稿的默认值**：署名、作者（最多 8 个字）、默认合集（可以从公众号读合集列表）、是否默认声明原创、默认版式、封面策略（用正文首图 / 不设封面）。改完点「保存设置」，下次存草稿就按这个来。
-- **显示与语言**：明暗三档（跟随系统 / 浅色 / 深色）和中文 / English。跟左下角的快捷开关是同一份设置，在哪边改都一样。窗口太窄时，左下角那排会收起来，在这里改。
+Everything related to the WeChat account.
 
-### 历史
+- **Sign-in status**: whether you are signed in and when you last signed in. “Open login window” starts the QR flow; “Refresh login status” checks again.
+- **Draft defaults**: byline, author (up to 8 characters), default collection (read from the Official Account), whether to declare original content by default, default layout, and cover strategy (first body image / no cover). Press “Save settings” and the next draft uses them.
+- **Display and language**: light/dark/system and 中文 / English. These are the same settings as the shortcuts at the bottom left; changing either place is enough. If the window is too narrow, the shortcuts collapse into this page.
 
-每次排版、每次存草稿，都会留一条。
+### History
 
-- 列表按时间倒序，写着标题、是「排版」还是「存草稿」、成功没有、用的哪套主题、作者、合集。
-- 点开一条，原地展开：可以复制这天的 HTML、拿这篇的版式再排一次、或者删掉（删前会再问一次）。
-- 一条都没有时，点「去排一篇」回排版页。
+Every layout and every draft save leaves a record.
 
-### 左下角常驻
+- Newest first, showing the title, whether it was a layout or a draft save, whether it succeeded, the theme, author and collection.
+- Click a row to expand it in place: copy that day's HTML, lay the piece out again with the same layout, or delete it (with one confirmation).
+- When empty, “Go write one” takes you back to Compose.
 
-- 一个公众号登录状态的小圆点，红了就点它去「账号」页看看。
-- 中 / EN 语言切换，和明暗三档开关（窗口太窄时这一项会收进「账号」页）。
-- 版本号。
+### Bottom-left shortcuts
 
-## 常见问题
+- A small dot for WeChat sign-in status; when it turns red, click it and check the Account page.
+- 中 / EN language switch and the three light/dark modes (collapsed into Account on narrow windows).
+- Version number.
 
-**图片显示不出来**
+## FAQ
 
-先分清是「预览里看不到」还是「草稿里没有」。
+**Images do not show up**
 
-- 预览里的图是本机临时地址，只有存草稿时才会真正上传到公众号素材库；预览正常不代表草稿里一定正常。
-- 从网页上直接复制的图常带防盗链，公众号会把它过滤掉；base64 内嵌的图也会被清掉（这种图还会让公众号的保存按钮失灵）。
-- 最稳的做法：图片从本机拖进粘贴框，或者用公众号素材库里的图。存草稿时进度里会有一步「把正文图片传到公众号」，传完会换成 `mmbiz.qpic.cn` 的地址。
-- 存完的提醒里如果有「本地图片还没上传」，说明有图没传成功；去后台草稿箱看一眼，缺图就重存一次，或者在后台手动补。
+First decide whether “the preview does not show it” or “the draft does not have it”.
 
-**草稿里没有封面**
+- Preview images are local temporary URLs. They are only uploaded to the WeChat media library when you save the draft; a working preview does not guarantee a working draft.
+- Images copied directly from web pages often carry hotlink protection, which WeChat filters out. Base64 embedded images are stripped too (and can even break the backend's save button).
+- The reliable route: drag images from your machine into the paste box, or use images already in the WeChat media library. Saving a draft includes a step called “Uploading body images to WeChat”, after which they become `mmbiz.qpic.cn` URLs.
+- If the saved-draft warnings mention “local images not uploaded”, some image did not make it. Check the draft box; if an image is missing, save again or add it in the backend.
 
-- 去「账号」页看封面策略，是不是选成了「不设封面」。
-- 自动封面只认正文里第一张 **http(s) 的图**，而且这张图得已经在公众号素材库里。外链图、本机拖进来的图、svg 都不算。
-- 图太小、或者裁剪那一步没走通，也会没封面。
-- 办法：正文第一张放一张素材库的图，封面策略选「用正文首图」；或者存完去后台手动选一张。
+**The draft has no cover**
 
-**登录过期了**
+- Check the cover strategy on the Account page; it may be set to “No cover”.
+- Automatic cover only uses the first **http(s) image** in the body, and that image must already be in the WeChat media library. External links, locally dragged images and SVG do not count.
+- An image that is too small, or a failed crop step, also leaves no cover.
+- Fix: put a media-library image first in the body and choose “Use first body image”, or pick a cover manually in the backend after saving.
 
-- 公众号后台的登录态本来就会过期。点左下角的小圆点，或去「账号」页看状态。
-- 「刷新登录状态」后如果显示没登录，点「打开登录窗口」，微信扫码。
-- 存草稿时它会等你扫码，默认等 180 秒。超时会弹「需要扫码登录」，点「打开登录窗口」，扫完它接着把这篇存完；要是窗口已经关了，重新点一次「存进草稿箱」就行，内容还在。
+**The login expired**
 
-**内容太长**
+- WeChat backend sessions expire. Click the dot at the bottom left, or check the Account page.
+- If “Refresh login status” says you are signed out, press “Open login window” and scan with WeChat.
+- While saving, it waits up to 180 seconds for the scan. On timeout a “Sign-in required” card appears; press “Open login window”, scan, and it finishes the same article. If the window was closed, press “Save to draft box” again; the content is still there.
 
-- 太长会排得慢、灌进编辑器也慢，图片多的时候还容易保存超时。一次只存一篇，等进度走完再存下一篇。
-- 建议用一行 `---` 把内容拆成几篇，一篇一篇存；每段会排成一张卡片。
-- 公众号自己的限制也在这里：标题最多 64 字、摘要 120 字、作者 8 个字，超了会被截（插件存之前已经按这个截好了）；单张图片不要超过 8MB，一次最多传 20 张。
+**The content is too long**
 
-## 你的东西存在哪
+- Long articles lay out slowly and paste into the editor slowly; with many images the save can time out. Save one article at a time and wait for progress to finish.
+- Consider splitting the content into several articles with a line containing `---`, and saving them one by one; each section becomes a card.
+- WeChat's own limits apply: title 64 characters, digest 120, author 8 (the plugin truncates before saving); a single image must be under 8 MB, and at most 20 images per upload.
 
-设置、学来的版式、历史记录、暂存的图片，以及公众号的登录态，都放在本机：
+## Where your data lives
+
+Settings, learned layouts, history, staged images and the WeChat login all stay on this machine:
 
 ```
-$DSH_HOME/shiliu/        # 没设 DSH_HOME 就是 ~/.dsh/shiliu/
+$DSH_HOME/shiliu/        # ~/.dsh/shiliu/ when DSH_HOME is not set
 ```
 
-想备份就整个目录拷走；想清干净就把它删掉。卸载插件不会自动删这些。
+Copy that directory to back everything up; delete it to start clean. Uninstalling the plugin does not remove it.
+
+## More documentation
+
+- [API reference](docs/API.md): every field, response and failure shape for the routes between the panel and the Host.
+- [Implementation notes](docs/DETAIL.md): how the code is split up, where data lives, and which parts of the WeChat backend will bite you.
 
 ---
 
-只存草稿，不发布。这句话值得再说一遍。
+Drafts only, never publish. It is worth saying twice.

@@ -1,6 +1,8 @@
 # 十六公众号助手 · 实现说明
 
-这份文档写给要改这个插件的人。用户怎么用写在 [`README.md`](../README.md)，面板与 Host 之间的接口字段写在 [`docs/API.md`](./API.md)。这里讲代码怎么分工、数据放在哪、公众号那边有哪些坑。
+[English](DETAIL.md) · [中文](DETAIL.zh.md)
+
+这份文档写给要改这个插件的人。用户怎么用写在 [`README.zh.md`](../README.zh.md)，面板与 Host 之间的接口字段写在 [`docs/API.zh.md`](./API.zh.md)。这里讲代码怎么分工、数据放在哪、公众号那边有哪些坑。
 
 ## 插件形态
 
@@ -14,9 +16,10 @@
 ```text
 dsh-shiliu-wechat-assistant/
 ├── lib/                  # 插件代码
-├── docs/API.md           # HTTP 接口约定
-├── docs/DETAIL.zh.md     # 本文
+├── docs/API.md           # HTTP 接口约定（英文）
+├── docs/API.zh.md        # HTTP 接口约定（中文）
 ├── docs/DETAIL.md        # 英文版
+├── docs/DETAIL.zh.md     # 本文（中文）
 ├── locale/{zh,en}.json   # 插件元数据（title / description / detail）
 ├── icon.svg              # 侧栏与插件页图标
 ├── scripts/test.mjs      # 零依赖测试
@@ -94,7 +97,7 @@ $DSH_HOME/shiliu/
 
 ## HTTP 接口
 
-前缀 `/shiliu`，字段与示例见 [`docs/API.md`](./API.md)。路由一览：
+前缀 `/shiliu`，字段与示例见 [`docs/API.zh.md`](./API.zh.md)。路由一览：
 
 | 方法 | 路径 | 作用 |
 | --- | --- | --- |

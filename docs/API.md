@@ -1,16 +1,18 @@
-# 十六公众号助手 · 接口约定
+# Shiliu Studio · API Reference
 
-面板（`lib/client.js`）与 Host（`lib/index.js`）之间只通过 `/shiliu` 前缀下的 HTTP 接口通信。
-所有响应都是 JSON：成功带 `ok: true`，失败带 `ok: false` 和人类能看懂的 `message`。
+[English](API.md) · [中文](API.zh.md)
 
-## 基础
+The panel (`lib/client.js`) and the Host (`lib/index.js`) talk only through HTTP routes under the `/shiliu` prefix.
+Every response is JSON: success carries `ok: true`, failure carries `ok: false` plus a human-readable `message`.
 
-- 前缀：`/shiliu`
-- 静态资源：`GET /shiliu/icon.svg`、`GET /shiliu/uploads/<文件名>`
-- 暂存图片：粘贴/拖进来的图片先 `POST /api/upload` 落盘，正文里用返回的 `url`（`/shiliu/uploads/xxx.png`）。
-  存草稿时 Host 会把这些本地图片上传到公众号素材库并替换成 `mmbiz.qpic.cn` 地址。
+## Basics
 
-## 状态
+- Prefix: `/shiliu`
+- Static assets: `GET /shiliu/icon.svg`, `GET /shiliu/uploads/<filename>`
+- Staged images: pasted or dropped images are first written to disk by `POST /api/upload`; the body then uses the returned `url` (`/shiliu/uploads/xxx.png`).
+  When saving a draft, the Host uploads these local images to the WeChat media library and replaces the URLs with `mmbiz.qpic.cn` addresses.
+
+## Status
 
 `GET /api/status`
 
@@ -26,29 +28,29 @@
 }
 ```
 
-## 排版（只预览）
+## Layout (preview only)
 
 `POST /api/layout`
 
-请求：
+Request:
 
 ```json
 {
-  "content": "粘贴的正文（纯文本或 HTML）",
+  "content": "Pasted body (plain text or HTML)",
   "format": "auto",
-  "referenceUrl": "可选，mp.weixin.qq.com 文章链接",
-  "templateId": "可选，已保存的参考版式 id",
+  "referenceUrl": "Optional, an mp.weixin.qq.com article URL",
+  "templateId": "Optional, a saved reference-layout id",
   "themeId": "hand",
-  "title": "可选",
-  "digest": "可选",
-  "byline": "可选",
+  "title": "Optional",
+  "digest": "Optional",
+  "byline": "Optional",
   "showTitle": true,
   "showByline": true,
-  "coverUrl": "可选"
+  "coverUrl": "Optional"
 }
 ```
 
-响应：
+Response:
 
 ```json
 {
@@ -58,9 +60,9 @@
   "themeName": { "zh": "手绘稿纸", "en": "Handdrawn paper" },
   "templateId": null,
   "html": "<section>…</section>",
-  "title": "标题",
-  "digest": "摘要",
-  "warnings": [{ "code": "links", "message": "正文里有 2 个外部链接…" }],
+  "title": "Title",
+  "digest": "Digest",
+  "warnings": [{ "code": "links", "message": "The body contains 2 external links…" }],
   "cover": "https://…",
   "shape": { "blocks": 5, "paragraphs": 3, "images": 1, "quotes": 0, "lists": 1, "chars": 800, "readingMinutes": 2 },
   "stats": { "images": 1, "paragraphs": 3, "chars": 1200 },
@@ -70,57 +72,57 @@
 }
 ```
 
-失败：`{ "ok": false, "reason": "empty", "message": "粘贴框还是空的…" }`
+Failure: `{ "ok": false, "reason": "empty", "message": "The paste box is still empty…" }`
 
-## 存草稿
+## Save draft
 
 `POST /api/save`
 
-请求：`/api/layout` 的全部字段，外加：
+Request: every field from `/api/layout`, plus:
 
 ```json
 {
-  "author": "作者名（≤8 字）",
-  "albumTitle": "合集名，留空不归类",
+  "author": "Author name (≤8 characters)",
+  "albumTitle": "Collection name; empty means no collection",
   "original": true,
   "coverMode": "auto | none",
-  "coverUrl": "可选，素材库封面地址",
+  "coverUrl": "Optional, a media-library cover URL",
   "waitSeconds": 180
 }
 ```
 
-响应（成功）：
+Success response:
 
 ```json
 { "ok": true, "title": "...", "author": "...", "album": "", "original": true, "appmsgid": "...", "url": "https://mp.weixin.qq.com/", "cover": { "ok": true }, "images": { "ok": true, "images": [] }, "html": "…", "warnings": [], "stats": {} }
-
-`warnings` 里除了排版提醒，还可能有存完才发现的问题：`images-upload-failed`（正文图片没传进公众号）、`cover-not-set`（封面没设上，去后台手动挑一张）。这两条不影响草稿已经存下来。
 ```
 
-失败：`{ "ok": false, "reason": "not-logged-in", "message": "还没登录：请在弹出的窗口里扫码…" }`
+Besides layout warnings, `warnings` may contain problems discovered after saving: `images-upload-failed` (body images did not reach WeChat) and `cover-not-set` (no cover was set; pick one manually in the backend). Neither affects the fact that the draft was saved.
 
-传输层出错（读不到请求体、内部异常）统一是 `{ "ok": false, "error": { "code": "...", "message": "..." } }`，和业务失败的形状不同，调用方两种都要兼容。
+Failure: `{ "ok": false, "reason": "not-logged-in", "message": "Not signed in: scan the QR code in the window…" }`
 
-正在存时：`{ "ok": false, "reason": "busy", "message": "上一篇还在存…" }`
+Transport errors (unreadable request body, internal exception) always use `{ "ok": false, "error": { "code": "...", "message": "..." } }`, which is a different shape from business failures. Callers must handle both.
 
-## 参考版式
+While a save is running: `{ "ok": false, "reason": "busy", "message": "The previous article is still saving…" }`
 
-- `POST /api/reference` `{ "url": "...", "name": "可选" }` → `{ "ok": true, "id": "...", "name": "..." }`
-  或 `{ "ok": false, "reason": "extract-failed", "message": "这篇正文里没有可读的文字，学不到版式。" }`
+## Reference layouts
+
+- `POST /api/reference` `{ "url": "...", "name": "optional" }` → `{ "ok": true, "id": "...", "name": "..." }`
+  or `{ "ok": false, "reason": "extract-failed", "message": "This article has no readable text in the body, so there is no layout to learn." }`
 - `GET /api/templates` → `{ "ok": true, "templates": [...] }`
 - `POST /api/templates/delete` `{ "id": "..." }` → `{ "ok": true }`
 
-## 设置
+## Settings
 
 - `GET /api/settings` → `{ "ok": true, "settings": {...} }`
 - `POST /api/settings` `{ "patch": { "author": "十六", "lang": "en" } }` → `{ "ok": true, "settings": {...} }`
 
-## 登录
+## Sign-in
 
 - `GET /api/login` → `{ "ok": true, "loggedIn": false, "cached": true }`
-- `POST /api/login` `{ "waitSeconds": 180 }` → `{ "ok": true, "loggedIn": true }`（会弹浏览器扫码）
+- `POST /api/login` `{ "waitSeconds": 180 }` → `{ "ok": true, "loggedIn": true }` (opens a browser window for the QR scan)
 
-## 图片暂存
+## Image staging
 
 `POST /api/upload`
 
@@ -128,27 +130,27 @@
 { "images": [{ "name": "a.png", "data": "data:image/png;base64,..." }] }
 ```
 
-响应：
+Response:
 
 ```json
 { "ok": true, "images": [{ "id": "abc.png", "url": "/shiliu/uploads/abc.png", "bytes": 12345 }] }
 ```
 
-单张上限 8MB，一次最多 20 张。
+One image may be at most 8 MB; at most 20 images per request.
 
-## 进度
+## Progress
 
-`GET /api/progress` → `{ "ok": true, "progress": { "active": true, "percent": 42, "step": "editor", "label": "正在打开编辑器", "trail": [], "error": null, "result": null, "stale": false } }`
+`GET /api/progress` → `{ "ok": true, "progress": { "active": true, "percent": 42, "step": "editor", "label": "Opening the editor", "trail": [], "error": null, "result": null, "stale": false } }`
 
-面板在存草稿期间每 400~600ms 轮询一次。
+The panel polls every 400–600 ms while a draft is being saved.
 
-## 历史
+## History
 
 - `GET /api/history` → `{ "ok": true, "history": [{ "id": "...", "at": "...", "atText": "2026-11-27 14:30", "kind": "draft", "ok": true, "title": "...", "preview": "…" }] }`
 - `GET /api/history/item?id=xxx` → `{ "ok": true, "item": { ..., "html": "…" } }`
 - `POST /api/history/delete` `{ "id": "..." }` → `{ "ok": true, "deleted": true }`
 
-## 素材库（可选，用于封面）
+## Media library (optional, used for covers)
 
-- `GET /api/covers` → `{ "ok": true, "groups": [{ "name": "封面", "count": 12 }] }`（首次可能为空，需要登录后刷新）
+- `GET /api/covers` → `{ "ok": true, "groups": [{ "name": "Cover", "count": 12 }] }` (may be empty at first; refresh after signing in)
 - `GET /api/albums` → `{ "ok": true, "albums": [{ "title": "...", "id": "..." }] }`

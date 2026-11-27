@@ -1,5 +1,7 @@
 # Shiliu Studio — Implementation Notes
 
+[English](DETAIL.md) · [中文](DETAIL.zh.md)
+
 This is the developer-facing companion to the user guide in [`README.md`](../README.md). The wire format for every panel request is documented in the [`API reference`](./API.md). What follows is how the code is organised, where it puts things, and which parts of the WeChat editor will bite you.
 
 ## How the plugin is put together
@@ -14,9 +16,10 @@ It is a standard DSH plugin package: ESM, Node.js 20.10 or newer, DSH 0.2.2-rc.1
 ```text
 dsh-shiliu-wechat-assistant/
 ├── lib/                  # plugin source
-├── docs/API.md           # HTTP contract
-├── docs/DETAIL.zh.md     # Chinese version of this file
+├── docs/API.md           # HTTP contract (English)
+├── docs/API.zh.md        # HTTP contract (Chinese)
 ├── docs/DETAIL.md        # this file
+├── docs/DETAIL.zh.md     # Chinese version of this file
 ├── locale/{zh,en}.json   # plugin metadata (title / description / detail)
 ├── icon.svg              # sidebar + plugin-page icon
 ├── scripts/test.mjs      # dependency-free tests
