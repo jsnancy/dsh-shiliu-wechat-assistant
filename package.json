@@ -1,6 +1,6 @@
 {
   "name": "dsh-shiliu-wechat-assistant",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "private": false,
   "description": "十六公众号助手：粘贴一段内容，参考你以往的文章或由它自己设计版式，排好之后直接存进公众号草稿箱。",
   "type": "module",

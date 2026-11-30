@@ -32,7 +32,7 @@ Press “Save to draft box” and it opens the WeChat backend, fills in the titl
 **From the plugin marketplace (recommended)**
 
 1. Open DSH, go to Plugins, then Marketplace.
-2. Search for “Shiliu Studio” (十六公众号助手) and install it.
+2. Search for “shiliu” or “WeChat” and install it (the listing is named `dsh-shiliu-wechat-assistant`).
 3. Refresh or restart DSH. A small “十六” icon appears in the sidebar; click it to open the panel.
 
 **From a local folder (before it is listed, or if you were given a folder)**
